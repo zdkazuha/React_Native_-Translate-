@@ -1,35 +1,71 @@
 import { useRouter } from "expo-router";
+import { Languages } from "lucide-react-native";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      <Text>Welcome to your personal translator.</Text>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Languages size={80} color="#007AFF" style={{ marginBottom: 20 }} />
 
-      <TouchableOpacity
-        style={[styles.button, { marginTop: 30 }]}
-        onPress={() => router.push("./translate")}
-      >
-        <Text style={styles.buttonText}>Go to the translate page</Text>
-      </TouchableOpacity>
-    </View>
+        <Text style={styles.title}>Вітаємо у перекладачі</Text>
+        <Text style={styles.subtitle}>
+          Ваш карманний перекладач.
+        </Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => router.push("/translate")}
+        >
+          <Text style={styles.buttonText}>Почати перекладати</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#fff",
+  },
+  content: {
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    padding: 20,
   },
-  text: {},
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#333",
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#666",
+    textAlign: "center",
+    marginTop: 10,
+    marginBottom: 40,
+  },
   button: {
     backgroundColor: "#007AFF",
-    padding: 15,
-    borderRadius: 10,
+    paddingVertical: 18,
+    paddingHorizontal: 40,
+    borderRadius: 15,
+    width: "100%",
     alignItems: "center",
+    shadowColor: "#007AFF",
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    elevation: 5,
   },
-  buttonText: { color: "#fff", fontSize: 16, fontWeight: "bold" },
+  buttonText: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
 });
